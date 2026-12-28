@@ -12,4 +12,14 @@ for i in question_data:
 
 
 quiz = QuizBrain(question_bank)
-quiz.next_question()
+
+
+end_game = False
+while end_game == False:
+    if quiz.still_has_questions() == True:
+        print("You've completed the quiz")
+        print(f'Your final score was: {quiz.score}/{quiz.question_number}\n')
+        end_game = True
+        
+    else:
+        quiz.next_question()
